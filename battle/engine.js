@@ -1,4 +1,4 @@
-let units,heroes,player,cores,time,serial,wave,fx,kills,running=false,over,goal,recall,keys={},joy=[0,0],focus=false,flash=0;
+let units,heroes,player,cores,time,serial,wave,fx,kills,running=false,over,goal,recall,keys={},joy=[0,0],focus=false,flash=0,lastImpactSound=0;
 const lanes=[[[300,2700],[300,570],[570,300],[2700,300]],[[300,2700],[2700,300]],[[300,2700],[2430,2700],[2700,2430],[2700,300]]].map(a=>a.map(([x,y])=>({x,y}))),dist=(u,v)=>Math.hypot(u.x-v.x,u.y-v.y),alive=u=>u.hp>0,blue=['#47eaff','#ff615e'];
 function spawn(kind,team,type,l,x,y,hp,atk,range,gap){let u={kind,team,type,l,x,y,hp,atk,range,gap,id:serial++,max:hp,angle:team?2.35:-.78,moving:false,swing:0,hit:0,stun:0,guard:0,haste:0,cd:[0,0,0],delay:0,think:0,level:1,k:0,d:0,xp:0,dead:0,building:kind==='tower'||kind==='core',path:team?[...lanes[l]].reverse():lanes[l],pt:1};units.push(u);return u}
 function init(){units=[];heroes=[];cores=[];fx=[];time=serial=wave=flash=recall=0;goal=over=null;kills=[0,0];for(let t=0;t<2;t++){
@@ -14,7 +14,7 @@ function num(u,text,col){effect(u,'num',0,col,.82,{text,y:u.y-(u.building?133:82
 function heal(u,n){if(!alive(u))return;let v=Math.min(n,u.max-u.hp);u.hp+=v;if(v>40)num(u,'+'+Math.round(v),'#a3ff96')}
 function gain(u,n){if(u.level>=12)return;u.xp+=n;if(u.xp>=80+u.level*16){u.xp=0;u.level++;u.atk+=9;u.max+=103;if(alive(u)){u.hp+=103;effect(u,'nova',72,'#ffdd75')}if(u===player)num(u,'等级 '+u.level,'#ffdb76')}}
 function hurt(a,v,n,stun=0){if(!alive(v)||over!==null)return;if(v.building&&a.kind==='minion')n*=1+Math.max(0,time-120)/95;if(v.guard>0)n*=.38;if(v.building){if(locked(v))return;if(!units.some(m=>m.team===a.team&&m.kind==='minion'&&alive(m)&&dist(m,v)<350))n*=.23}
-v.hp=Math.max(0,v.hp-n);v.hit=1;v.stun=Math.max(v.stun,stun);if(v===player){flash=.25;recall=0}if(a===player||v===player)num(v,Math.round(n),a===player?'#ffdf86':'#ff8c84');if(alive(v))return;
+v.hp=Math.max(0,v.hp-n);v.hit=1;if(a===player&&performance.now()-lastImpactSound>85){lastImpactSound=performance.now();hitSfx()}v.stun=Math.max(v.stun,stun);if(v===player){flash=.25;recall=0}if(a===player||v===player)num(v,Math.round(n),a===player?'#ffdf86':'#ff8c84');if(alive(v))return;
 effect(v,'nova',v.building?130:56,blue[v.team]);for(let h of heroes)if(alive(h)&&h.team===a.team&&dist(h,v)<510)gain(h,v.kind==='minion'?29:95);
 if(v.kind==='hero'){kills[a.team]++;v.d++;v.dead=Math.min(19,7+time*.052);if(a.kind==='hero')a.k++;if(v===player){goal=null;recall=0}announce((a.name||(a.building?'防御塔':'小兵'))+'  击败  '+v.name,a.team)}
 if(v.kind==='tower')announce((a.team?'敌方':'我方')+'摧毁了防御塔',a.team);if(v.kind==='core')over=a.team}
