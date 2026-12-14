@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云阙之战 · 5v5</title><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body>
+<main id="lobby">
+<canvas id="sky"></canvas><div id="halo"></div><img id="art" draggable="false"><div id="shade"></div><div id="dust"></div>
+<header><div class="brand"><svg viewBox="0 0 80 70"><path fill="#f9d496" d="M1 8L35 24 40 38 45 24 79 8 66 24 49 30 40 49 31 30 14 24ZM13 30L27 35 40 54 53 35 67 30 40 68ZM40 0L47 14 40 28 33 14Z"/><path fill="#72ffff" d="M40 6L44 14 40 22 36 14Z"/></svg>云阙之战</div><span class="mode">5v5 <i></i> 人机对战</span><button class="round sound" aria-label="音效"></button><button class="round" id="help" aria-label="玩法说明">?</button></header>
+<section id="intro"><div id="title"></div><h1 id="hname"></h1><div id="role"></div></section><section id="abilities"><div id="spells"></div><div id="detail"></div></section>
+<footer><div id="list"></div><button id="start" class="gold">进入战场</button></footer></main>
+<main id="arena" hidden><canvas id="battle"></canvas><div id="status"><button id="score"></button><button class="round" id="pause" aria-label="暂停">Ⅱ</button></div><canvas width="320" height="320" id="mini"></canvas><div id="notice"></div><div id="respawn"></div><div id="stick"><b></b></div><div id="actions"></div><button id="home">回城</button></main>
+<div id="veil" hidden><section id="modal"></section></div>
+<script src="terrain.js"></script><script src="units.js"></script><script src="data.js"></script><script src="scene.js"></script><script src="engine.js"></script><script src="sprites.js"></script><script src="play.js"></script><script src="fx.js"></script></body></html>
